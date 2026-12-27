@@ -30,10 +30,19 @@ final class MatchController extends AbstractController
         $equipe1 = $this->equipeRepository->findOneBy(['id' => $equipe1_Id]);
         $equipe2 = $this->equipeRepository->findOneBy(['id' => $equipe2_Id]);
 
-        $matchService->JouerMatch($equipe1, $equipe2);
+        $match = $matchService->JouerMatch($equipe1, $equipe2);
 
+        // envoie la réponse JSON du match aux clients web et mobile
         return $this->json([
-            'message' => 'Match joué avec succès !'
+            'message' => 'Match joué avec succès !',
+            'match' => [
+                'id' => $match->getId(),
+                'date' => $match->getDateMatch()?->format('Y-m-d'),
+                'equipeDomicile' => $equipe1->getNomEquipe(),
+                'scoreDomicile' => $match->getScoreDomicile(),
+                'equipeExterieure' => $equipe2->getNomEquipe(),
+                'scoreExterieur' => $match->getScoreExterieur(),
+            ],
         ]);
     }
 }

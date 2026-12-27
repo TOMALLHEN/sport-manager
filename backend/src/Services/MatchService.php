@@ -36,7 +36,7 @@ final class MatchService
             $this->mettreAJourStatistiquesEquipe($equipe1, $resultatEquipe1);
             $this->mettreAJourStatistiquesEquipe($equipe2, $resultatEquipe2);
 
-        } elseif ($scoreEquipe1 > $scoreEquipe2) {
+        } elseif ($scoreEquipe1 < $scoreEquipe2) {
             $resultatEquipe1 = 'defaite';
             $resultatEquipe2 = 'victoire';
             $this->mettreAJourStatistiquesEquipe($equipe1, $resultatEquipe1);

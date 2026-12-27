@@ -51,8 +51,10 @@ final class MatchService
 
         $this->joueurService->attribuerPointsStats($equipe1, $resultatEquipe1);
         $this->joueurService->attribuerPointsStats($equipe2, $resultatEquipe2);
-        $this->equipeService->verifierBlessures($equipe1);
         $this->joueurService->diminuerAbsence();
+        $this->equipeService->verifierBlessures($equipe1);
+        $this->equipeService->verifierBlessures($equipe2);
+
     }
 
 

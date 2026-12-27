@@ -28,8 +28,10 @@ final class MatchService
             throw new JoueurPostePossedeException("Impossible de jouer : un joueur n'a pas de poste");
         }
 
-        $scoreEquipe1 = random_int(1, 10);
-        $scoreEquipe2 = random_int(1, 10);
+        $puissanceEquipe1 = $this->CalculerRangEquipe($equipe1);
+        $puissanceEquipe2 = $this->CalculerRangEquipe($equipe2);
+        $scoreEquipe1 = $this->GenererScore($this->CalculerButsAttendus($puissanceEquipe1));
+        $scoreEquipe2 = $this->GenererScore($this->CalculerButsAttendus($puissanceEquipe2));
 
         // enregistrement du match actuel
         $match = (new MatchEquipe())
@@ -87,5 +89,55 @@ final class MatchService
         }
 
         $this->entityManager->flush();
+    }
+
+    // détermine le rang de chaque joueur en fonction de ses statistiques actuelles
+    public function CalculerRangJoueur(Joueur $joueur): float
+    {
+        return ($joueur->getForce() ?? 0) * 0.25
+            + ($joueur->getVitesse() ?? 0) * 0.25
+            + ($joueur->getTechnique() ?? 0) * 0.30
+            + ($joueur->getEndurance() ?? 0) * 0.20;
+    }
+
+    // détermine le rang de l'équipe en fonction des statistiques de ses joueurs
+    public function CalculerRangEquipe(Equipe $equipe): float
+    {
+        $joueurs = $equipe->getJoueurs();
+
+        if ($joueurs->isEmpty()) {
+            return 0.0;
+        }
+
+        $sommeNotes = 0.0;
+        foreach ($joueurs as $joueur) {
+            $sommeNotes += $this->CalculerRangJoueur($joueur);
+        }
+
+        return max(0.0, min(100.0, $sommeNotes / $joueurs->count()));
+    }
+
+    // prévision du nombre de buts attendue en fonction du rang de chaque equipe
+    public function CalculerButsAttendus(float $puissanceEquipe): float
+    {
+        $puissanceEquipe = max(0.0, min(100.0, $puissanceEquipe));
+
+        return 1 + 3 * ($puissanceEquipe / 100);
+    }
+
+    public function GenererScore(float $butsAttendus): int
+    {
+        // Algorithme de Knuth pour tirer un entier suivant une loi de Poisson.
+        // La loi de Poisson permet de générer un nombre aléatoire d'événements (buts) à partir d'une moyenne attendue.
+        $seuil = exp(-max(0.0, $butsAttendus));
+        $produit = 1.0;
+        $buts = 0;
+
+        do {
+            $buts++;
+            $produit *= random_int(1, 1_000_000) / 1_000_000;
+        } while ($produit > $seuil);
+
+        return $buts - 1;
     }
 }

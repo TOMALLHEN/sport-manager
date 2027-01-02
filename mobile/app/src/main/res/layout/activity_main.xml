@@ -1,19 +1,176 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/racine_application"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fond_principal"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:gravity="center_vertical">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <ImageButton
+            android:id="@+id/bouton_retour"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/retour"
+            android:src="@drawable/ic_retour"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="@color/texte_principal"
+            android:text="@string/sm_entete"
+            android:layout_weight="1"
+            android:drawableStart="@drawable/ic_logo"
+            android:drawablePadding="9dp"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:minHeight="64dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:textColor="@color/texte_secondaire"
+            android:text="@string/sm_saison"
+            android:paddingEnd="20dp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/bordure"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp" />
+
+    <ProgressBar
+        android:id="@+id/barre_chargement"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp">
+
+        <TextView
+            android:id="@+id/texte_erreur"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textColor="@color/erreur"
+            tools:text="Serveur indisponible"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:padding="6dp" />
+
+        <Button
+            android:id="@+id/bouton_reessayer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/reessayer"
+            android:visibility="gone"
+            android:minHeight="48dp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/conteneur_ecran"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        tools:layout="@layout/fragment_accueil" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/fond_carte">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="3dp"
+            android:layout_weight="1">
+
+            <View
+                android:id="@+id/trait_accueil"
+                android:layout_width="40dp"
+                android:layout_height="3dp"
+                android:layout_gravity="center"
+                android:background="@color/vert_principal"
+                android:visibility="visible" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="3dp"
+            android:layout_weight="1">
+
+            <View
+                android:id="@+id/trait_equipes"
+                android:layout_width="40dp"
+                android:layout_height="3dp"
+                android:layout_gravity="center"
+                android:background="@color/vert_principal"
+                android:visibility="invisible" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="3dp"
+            android:layout_weight="1">
+
+            <View
+                android:id="@+id/trait_joueurs"
+                android:layout_width="40dp"
+                android:layout_height="3dp"
+                android:layout_gravity="center"
+                android:background="@color/vert_principal"
+                android:visibility="invisible" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="3dp"
+            android:layout_weight="1">
+
+            <View
+                android:id="@+id/trait_matchs"
+                android:layout_width="40dp"
+                android:layout_height="3dp"
+                android:layout_gravity="center"
+                android:background="@color/vert_principal"
+                android:visibility="invisible" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/barre_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:itemHorizontalTranslationEnabled="false"
+        app:elevation="0dp"
+        app:menu="@menu/navigation"
+        app:labelVisibilityMode="labeled"
+        app:itemIconTint="@color/navigation"
+        app:itemTextColor="@color/navigation"
+        app:itemActiveIndicatorStyle="@null"
+        android:background="@color/fond_carte" />
+</LinearLayout>

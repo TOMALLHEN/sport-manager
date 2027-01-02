@@ -1,0 +1,6 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/accueil" android:title="@string/accueil" android:icon="@drawable/ic_accueil" />
+    <item android:id="@+id/equipes" android:title="@string/equipes" android:icon="@drawable/ic_equipes" />
+    <item android:id="@+id/joueurs" android:title="@string/joueurs" android:icon="@drawable/ic_joueurs" />
+    <item android:id="@+id/matchs" android:title="@string/matchs" android:icon="@drawable/ic_matchs" />
+</menu>

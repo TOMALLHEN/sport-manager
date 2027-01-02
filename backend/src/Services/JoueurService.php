@@ -136,16 +136,16 @@ final class JoueurService
             $technique = random_int(1, 3);
 
             if ($resultat === 'victoire') {
-                $joueur->setVitesse($joueur->getVitesse() + $vitesse);
-                $joueur->setEndurance($joueur->getEndurance() + $endurance);
-                $joueur->setForce($joueur->getForce() + $force);
-                $joueur->setTechnique($joueur->getTechnique() + $technique);
+                $joueur->setVitesse(min(100, max(1, $joueur->getVitesse() + $vitesse)));
+                $joueur->setEndurance(min(100, max(1, $joueur->getEndurance() + $endurance)));
+                $joueur->setForce(min(100, max(1, $joueur->getForce() + $force)));
+                $joueur->setTechnique(min(100, max(1, $joueur->getTechnique() + $technique)));
 
             } elseif ($resultat === 'defaite') {
-                $joueur->setVitesse(max(0, $joueur->getVitesse() - $vitesse));
-                $joueur->setEndurance(max(0, $joueur->getEndurance() - $endurance));
-                $joueur->setForce(max(0, $joueur->getForce() - $force));
-                $joueur->setTechnique(max(0, $joueur->getTechnique() - $technique));
+                $joueur->setVitesse(max(1, min(100, $joueur->getVitesse() - $vitesse)));
+                $joueur->setEndurance(max(1, min(100, $joueur->getEndurance() - $endurance)));
+                $joueur->setForce(max(1, min(100, $joueur->getForce() - $force)));
+                $joueur->setTechnique(max(1, min(100, $joueur->getTechnique() - $technique)));
             }
         }
 

@@ -1,8 +1,13 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.SportManager" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+
+    <style name="Base.Theme.SportManager" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/vert_principal</item>
+        <item name="colorOnPrimary">@color/fond_principal</item>
+        <item name="colorSurface">@color/fond_carte</item>
+        <item name="colorOnSurface">@color/texte_principal</item>
+        <item name="android:windowBackground">@color/fond_principal</item>
+        <item name="android:textColorPrimary">@color/texte_principal</item>
+        <item name="android:textColorSecondary">@color/texte_secondaire</item>
     </style>
 
     <style name="Theme.SportManager" parent="Base.Theme.SportManager" />

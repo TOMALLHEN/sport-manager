@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="fond_principal">#081713</color>
+    <color name="fond_carte">#122923</color>
+    <color name="fond_secondaire">#244438</color>
+
+    <color name="vert_principal">#BBFF44</color>
+    <color name="vert_terrain">#095637</color>
+
+    <color name="texte_principal">#F6FAF7</color>
+    <color name="texte_secondaire">#A9BFB6</color>
+
+    <color name="bordure">#355148</color>
+
+    <color name="erreur">#FF8783</color>
+    <color name="avertissement">#FFBC62</color>
 </resources>

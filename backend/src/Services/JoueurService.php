@@ -98,6 +98,9 @@ final class JoueurService
         $poste1 = $joueur1->getPoste();
         $poste2 = $joueur2->getPoste();
 
+        $this->verifierStatistiquesPoste($joueur1, $poste2);
+        $this->verifierStatistiquesPoste($joueur2, $poste1);
+
         // swap de poste entre les 2 joueurs
         $joueur1->setPoste($poste2);
         $joueur2->setPoste($poste1);

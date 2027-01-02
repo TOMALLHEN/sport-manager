@@ -7,6 +7,7 @@ use App\Entity\Equipe;
 use App\Entity\MatchEquipe;
 use App\Services\JoueurService;
 use App\Services\EquipeService;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -18,7 +19,11 @@ final class MatchService
         private EntityManagerInterface $entityManager
     ) {}
 
-    public function JouerMatch(Equipe $equipe1, Equipe $equipe2): MatchEquipe {
+    public function JouerMatch(?Equipe $equipe1, ?Equipe $equipe2): MatchEquipe {
+
+        if ($equipe1 === null || $equipe2 === null) {
+            throw new NotFoundHttpException("Une des équipes choisies est introuvable.");
+        }
 
         if ($equipe1 === $equipe2) {
             throw new UnprocessableEntityHttpException("Impossible de jouer : choisissez deux équipes différentes.");

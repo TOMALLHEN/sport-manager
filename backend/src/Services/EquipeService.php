@@ -29,9 +29,9 @@ final class EquipeService
 
             $tirage = random_int(1, 100);
 
-            if ($tirage <= 10) {
+            if ($tirage <= 3) {
                 $joueur->setBlesse(true);
-                $joueur->setMatchAbsence(3);
+                $joueur->setMatchAbsence(2);
                 $joueur->setDateBlessure(new \DateTime());
             }
         }

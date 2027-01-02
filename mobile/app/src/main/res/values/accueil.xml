@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sm_saison">26 / 27</string>
+    <string name="sm_club">%1$s    /    SAISON 26–27</string>
+    <string name="sm_sans_club">SAISON 26–27</string>
+    <string name="sm_statut">TERMINÉ</string>
+    <string name="sm_score">%1$d – %2$d</string>
+    <string name="sm_details">Détails du match   ›</string>
+    <string name="sm_multi">Multijoueur</string>
+    <string name="sm_absent">Résultat indisponible</string>
+    <string name="sm_entete">SPORTMANAGER</string>
+</resources>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sm_stats">Compétences</string>
+    <string name="sm_stats_form">Compétences / 100</string>
+    <string name="sm_joueurs">Voir les joueurs</string>
+    <string name="sm_effectif">Voir les joueurs de l’équipe</string>
+    <string name="sm_affectations">Affectations</string>
+    <string name="sm_retour">Retour aux matchs</string>
+    <string name="sm_confirmer">Confirmer la suppression ?</string>
+    <string name="sm_irreversible">Cette action est définitive.</string>
+    <string name="sm_annuler">Annuler</string>
+    <string name="sm_creation">Créer un match</string>
+    <string name="sm_info_match">Le score, les blessures et la progression seront affichés à la fin du match.</string>
+    <string name="sm_issue_nul">MATCH NUL</string>
+    <string name="sm_issue">Victoire de %1$s</string>
+    <string name="sm_postes">Postes du club</string>
+    <string name="sm_points">%1$d / 100</string>
+    <string name="sm_form_equipe">Nouvelle équipe</string>
+    <string name="sm_form_joueur">Nouveau joueur</string>
+    <string name="sm_edit_equipe">Modifier l’équipe</string>
+    <string name="sm_edit_joueur">Modifier le joueur</string>
+    <string name="sm_form_info">L’équipe et le poste se choisissent sur la fiche du joueur.</string>
+    <string name="sm_bilan">Progression et blessures</string>
+    <string name="sm_chevron">›</string>
+    <string name="sm_resultat">Résultat du match</string>
+
+    <style name="SmTexte">
+        <item name="android:textColor">@color/texte_secondaire</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="SmFort" parent="SmTexte">
+        <item name="android:textColor">@color/texte_principal</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="SmTitre" parent="SmFort">
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="SmSection" parent="SmFort">
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="SmAccent" parent="SmFort">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/vert_principal</item>
+    </style>
+
+    <style name="SmAction" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/sm_action</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/fond_principal</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="SmSecondaire" parent="SmAction">
+        <item name="android:background">@drawable/sm_tuile</item>
+        <item name="android:textColor">@color/vert_principal</item>
+    </style>
+
+    <style name="SmDanger" parent="SmSecondaire">
+        <item name="android:textColor">@color/erreur</item>
+    </style>
+
+    <style name="SmChamp" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/sm_champ</item>
+        <item name="android:padding">13dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textColor">@color/texte_principal</item>
+        <item name="android:textColorHint">@color/texte_secondaire</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

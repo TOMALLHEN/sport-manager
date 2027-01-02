@@ -1,0 +1,7 @@
+<resources>
+    <string name="sm_sauvegarder">Sauvegarder</string>
+    <string name="sm_enregistre">Affectations enregistrées</string>
+    <string name="sm_echange_ok">Postes échangés</string>
+    <string name="sm_partiel">Poste enregistré. Vérifie l’équipe avant de réessayer.</string>
+    <string name="sm_blocages">Match bloqué par le serveur\n%1$s</string>
+</resources>

@@ -1,3 +1,83 @@
 <resources>
     <string name="app_name">SportManager</string>
+    <string name="saison">26/27</string>
+    <string name="accueil">Accueil</string>
+    <string name="equipes">Équipes</string>
+    <string name="joueurs">Joueurs</string>
+    <string name="matchs">Matchs</string>
+    <string name="postes">Postes</string>
+    <string name="retour">Retour</string>
+    <string name="reessayer">Réessayer</string>
+    <string name="dernier">Dernier match</string>
+    <string name="club">Mon club</string>
+    <string name="creer_match">+ Créer un match</string>
+    <string name="multi">Multijoueur · Suivre les résultats</string>
+
+    <string name="ajouter_equipe">+ Ajouter une équipe</string>
+    <string name="ajouter_joueur">+ Ajouter un joueur</string>
+    <string name="recherche">Rechercher par nom ou prénom</string>
+    <string name="modifier">Modifier</string>
+    <string name="supprimer">Supprimer</string>
+
+    <string name="composition">Composition</string>
+    <string name="autres">Autres joueurs</string>
+
+    <string name="nom_equipe">Nom de l’équipe</string>
+    <string name="coach">Coach</string>
+    <string name="niveau">Niveau global</string>
+    <string name="enregistrer">Enregistrer</string>
+
+    <string name="nom">Nom</string>
+    <string name="prenom">Prénom</string>
+    <string name="age">Âge</string>
+    <string name="vitesse">Vitesse</string>
+    <string name="force">Force</string>
+    <string name="technique">Technique</string>
+    <string name="endurance">Endurance</string>
+    <string name="equipe">Équipe</string>
+    <string name="poste">Poste</string>
+
+    <string name="affecter_equipe">Affecter à cette équipe</string>
+    <string name="affecter_poste">Affecter à ce poste</string>
+    <string name="echanger">Échanger les postes</string>
+
+    <string name="domicile">Équipe à domicile</string>
+    <string name="exterieur">Équipe à l’extérieur</string>
+    <string name="jouer">Simuler le match</string>
+    <string name="historique">Historique</string>
+    <string name="progression">Évolutions observées</string>
+    <string name="suivi">Actualisation toutes les 20 secondes</string>
+    <string name="resultat">Résultat</string>
+    <string name="joueur">Joueur</string>
+    <string name="partenaire">Joueur pour l’échange</string>
+
+    <string name="aucun_match">Aucun match joué</string>
+    <string name="chargement">Chargement…</string>
+    <string name="aucune_equipe">Aucune équipe enregistrée</string>
+    <string name="aucun_joueur">Aucun joueur trouvé</string>
+    <string name="aucun_poste">Aucun poste disponible</string>
+    <string name="effectif_vide">Aucun joueur dans cette équipe</string>
+    <string name="indisponible">Comparaison indisponible</string>
+    <string name="stable">Aucun changement observé</string>
+
+    <string name="enregistre">Enregistrement effectué</string>
+    <string name="equipe_supprimee">Équipe supprimée</string>
+    <string name="joueur_supprime">Joueur supprimé</string>
+    <string name="affectation">Affectation enregistrée</string>
+
+    <string name="equipes_distinctes">Choisissez deux équipes différentes.</string>
+    <string name="equipes_min">Il faut au moins deux équipes pour jouer.</string>
+    <string name="nom_coach">Le nom et le coach sont obligatoires.</string>
+    <string name="nom_prenom">Le nom et le prénom sont obligatoires.</string>
+    <string name="age_positif">L’âge doit être un entier positif.</string>
+    <string name="niveau_positif">Le niveau doit être un entier positif.</string>
+    <string name="bornes">Chaque caractéristique doit être comprise entre 1 et 100.</string>
+
+    <string name="statistique">%1$s · %2$d</string>
+    <string name="minimum_poste">Minimum requis\n%1$s</string>
+    <string name="infos_equipe">Coach · %1$s\nNiveau %2$s · %3$d matchs\n%4$d victoires · %5$d défaites</string>
+    <string name="infos_joueur">%1$d ans · %2$s\n%3$s · %4$s</string>
+    <string name="sans_equipe">Sans équipe</string>
+    <string name="sans_poste">Sans poste</string>
+    <string name="blesse">✚ %1$s</string>
 </resources>

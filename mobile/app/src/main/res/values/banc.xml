@@ -1,0 +1,12 @@
+<resources>
+    <string name="banc_choisir">Choisir les titulaires</string>
+    <string name="banc_titre">Remplaçants</string>
+    <string name="banc_selection">Coche les titulaires disponibles</string>
+    <string name="banc_vide">Aucun joueur disponible avec un poste.</string>
+    <string name="banc_min">Choisis au moins un titulaire.</string>
+    <string name="banc_ok">Composition enregistrée</string>
+    <string name="banc_manque">Aucun titulaire sélectionné</string>
+    <string name="banc_hors">Titulaires hors terrain</string>
+    <string name="banc_api_absente">Composition indisponible. Le serveur ne renvoie pas le statut titulaire.</string>
+    <string name="composition_non_confirmee">Composition non confirmée. Rouvre la fiche équipe.</string>
+</resources>

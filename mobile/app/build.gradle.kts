@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+    buildFeatures { viewBinding = true }
     namespace = "com.allandelcuse.sportmanager"
     compileSdk {
         version = release(37)
@@ -33,6 +34,10 @@ android {
 }
 
 dependencies {
+    implementation(libs.retrofit)
+    implementation(libs.convertisseur)
+    implementation(libs.recyclerview)
+    implementation(libs.lifecycle)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)

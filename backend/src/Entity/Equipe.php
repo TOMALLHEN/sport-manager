@@ -171,6 +171,12 @@ class Equipe
         return $this->joueurs;
     }
 
+    /** @return Collection<int, Joueur> */
+    public function titulaires(): Collection
+    {
+        return $this->joueurs->filter(static fn (Joueur $joueur): bool => $joueur->isTitulaire());
+    }
+
     public function addJoueur(Joueur $joueur): static
     {
         if (!$this->joueurs->contains($joueur)) {

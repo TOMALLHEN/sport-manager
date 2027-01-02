@@ -71,6 +71,22 @@ class Joueur
     #[ORM\JoinColumn(nullable: true)]
     private ?Poste $poste = null;
 
+    // Le banc ne modifie ni le poste, ni le club, ni la durée de la blessure.
+    #[ORM\Column(options: ['default' => true])]
+    private bool $titulaire = true;
+
+    public function isTitulaire(): bool
+    {
+        return $this->titulaire;
+    }
+
+    public function setTitulaire(bool $titulaire): static
+    {
+        $this->titulaire = $titulaire;
+
+        return $this;
+    }
+
     public function getId(): ?int
     {
         return $this->id;

@@ -21,7 +21,7 @@ final class EquipeService
             throw new EquipeIntrouvableException("Equipe introuvable");
         }
 
-        foreach ($equipe->getJoueurs() as $joueur) {
+        foreach ($equipe->titulaires() as $joueur) {
 
             if ($joueur->isBlesse()) {
                 continue;

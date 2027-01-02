@@ -7,7 +7,7 @@ use App\Entity\Equipe;
 use App\Entity\MatchEquipe;
 use App\Services\JoueurService;
 use App\Services\EquipeService;
-use App\Exception\JoueurPostePossedeException;
+use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class MatchService
@@ -20,12 +20,19 @@ final class MatchService
 
     public function JouerMatch(Equipe $equipe1, Equipe $equipe2): MatchEquipe {
 
+        if ($equipe1 === $equipe2) {
+            throw new UnprocessableEntityHttpException("Impossible de jouer : choisissez deux équipes différentes.");
+        }
+        if ($equipe1->titulaires()->isEmpty() || $equipe2->titulaires()->isEmpty()) {
+            throw new UnprocessableEntityHttpException("Impossible de jouer : chaque équipe doit avoir un titulaire.");
+        }
+
         if ($this->joueurService->verifierJoueurBlesse($equipe1) || $this->joueurService->verifierJoueurBlesse($equipe2)) {
-            throw new JoueurPostePossedeException("Impossible de jouer : un joueur est blessé");
+            throw new UnprocessableEntityHttpException("Impossible de jouer : un joueur est blessé");
         }
 
         if ($this->joueurService->verifierJoueurSansPoste($equipe1) || $this->joueurService->verifierJoueurSansPoste($equipe2)) {
-            throw new JoueurPostePossedeException("Impossible de jouer : un joueur n'a pas de poste");
+            throw new UnprocessableEntityHttpException("Impossible de jouer : un joueur n'a pas de poste");
         }
 
         $puissanceEquipe1 = $this->CalculerRangEquipe($equipe1);
@@ -103,7 +110,7 @@ final class MatchService
     // détermine le rang de l'équipe en fonction des statistiques de ses joueurs
     public function CalculerRangEquipe(Equipe $equipe): float
     {
-        $joueurs = $equipe->getJoueurs();
+        $joueurs = $equipe->titulaires();
 
         if ($joueurs->isEmpty()) {
             return 0.0;

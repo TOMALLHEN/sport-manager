@@ -124,7 +124,7 @@ final class JoueurService
 }
 
     public function attribuerPointsStats(Equipe $equipe, string $resultat): void {
-        foreach ($equipe->getJoueurs() as $joueur) {
+        foreach ($equipe->titulaires() as $joueur) {
 
             if ($resultat === 'egalite') {
                 continue;
@@ -154,7 +154,7 @@ final class JoueurService
 
     public function verifierJoueurBlesse(Equipe $equipe): bool{
 
-        foreach ($equipe->getJoueurs() as $joueur) {
+        foreach ($equipe->titulaires() as $joueur) {
             if ($joueur->isBlesse()) {
                 return true;
             }
@@ -165,7 +165,7 @@ final class JoueurService
 
     public function verifierJoueurSansPoste(Equipe $equipe): bool {
 
-        foreach ($equipe->getJoueurs() as $joueur) {
+        foreach ($equipe->titulaires() as $joueur) {
             if ($joueur->getPoste() === null) {
                 return true;
             }

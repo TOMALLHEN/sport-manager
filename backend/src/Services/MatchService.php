@@ -8,6 +8,7 @@ use App\Entity\MatchEquipe;
 use App\Services\JoueurService;
 use App\Services\EquipeService;
 use App\Exception\JoueurPostePossedeException;
+use App\Exception\EquipeIntrouvableException;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class MatchService
@@ -18,7 +19,11 @@ final class MatchService
         private EntityManagerInterface $entityManager
     ) {}
 
-    public function JouerMatch(Equipe $equipe1, Equipe $equipe2): MatchEquipe {
+    public function JouerMatch(?Equipe $equipe1, ?Equipe $equipe2): MatchEquipe {
+
+        if ($equipe1 === null || $equipe2 === null) {
+            throw new EquipeIntrouvableException("Une des équipes choisies est introuvable");
+        }
 
         if ($this->joueurService->verifierJoueurBlesse($equipe1) || $this->joueurService->verifierJoueurBlesse($equipe2)) {
             throw new JoueurPostePossedeException("Impossible de jouer : un joueur est blessé");

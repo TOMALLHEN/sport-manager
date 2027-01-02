@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond_principal"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/titre_formulaire"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmTitre"
+            android:text="@string/sm_form_joueur" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmTexte"
+                    android:text="@string/nom"
+                    android:layout_marginTop="14dp"
+                    android:labelFor="@id/champ_nom_joueur" />
+
+                <EditText
+                    android:id="@+id/champ_nom_joueur"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmChamp"
+                    android:maxLines="1"
+                    android:inputType="textCapWords"
+                    tools:text="Dupont"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmTexte"
+                    android:text="@string/prenom"
+                    android:layout_marginTop="14dp"
+                    android:labelFor="@id/champ_prenom_joueur" />
+
+                <EditText
+                    android:id="@+id/champ_prenom_joueur"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmChamp"
+                    android:maxLines="1"
+                    android:inputType="textCapWords"
+                    tools:text="Enzo"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmTexte"
+            android:text="@string/age"
+            android:layout_marginTop="14dp"
+            android:labelFor="@id/champ_age" />
+
+        <EditText
+            android:id="@+id/champ_age"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmChamp"
+            android:maxLines="1"
+            android:inputType="number"
+            tools:text="21"
+            android:layout_marginTop="6dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmSection"
+            android:text="@string/sm_stats_form"
+            android:layout_marginTop="22dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmTexte"
+                    android:text="@string/vitesse"
+                    android:layout_marginTop="14dp"
+                    android:labelFor="@id/champ_vitesse" />
+
+                <EditText
+                    android:id="@+id/champ_vitesse"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmChamp"
+                    android:maxLines="1"
+                    android:inputType="number"
+                    tools:text="80"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmTexte"
+                    android:text="@string/endurance"
+                    android:layout_marginTop="14dp"
+                    android:labelFor="@id/champ_endurance" />
+
+                <EditText
+                    android:id="@+id/champ_endurance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmChamp"
+                    android:maxLines="1"
+                    android:inputType="number"
+                    tools:text="75"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmTexte"
+                    android:text="@string/force"
+                    android:layout_marginTop="14dp"
+                    android:labelFor="@id/champ_force" />
+
+                <EditText
+                    android:id="@+id/champ_force"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmChamp"
+                    android:maxLines="1"
+                    android:inputType="number"
+                    tools:text="64"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmTexte"
+                    android:text="@string/technique"
+                    android:layout_marginTop="14dp"
+                    android:labelFor="@id/champ_technique" />
+
+                <EditText
+                    android:id="@+id/champ_technique"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmChamp"
+                    android:maxLines="1"
+                    android:inputType="number"
+                    tools:text="85"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmTexte"
+            android:text="@string/sm_form_info"
+            android:layout_marginTop="14dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/bouton_enregistrer_joueur"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmAction"
+            android:text="@string/enregistrer"
+            android:layout_marginTop="24dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/bouton_annuler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmSecondaire"
+            android:text="@string/sm_annuler"
+            android:layout_marginTop="10dp" />
+    </LinearLayout>
+</ScrollView>

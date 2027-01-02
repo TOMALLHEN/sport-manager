@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fond_principal"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/texte_nom_equipe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmTitre"
+            tools:text="Racing Nord" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:baselineAligned="false"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/sm_tuile"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <TextView
+                    android:id="@+id/texte_infos_equipe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmFort"
+                    tools:text="Coach · Julien&#10;Niveau 72 · 8 matchs&#10;5 victoires · 2 défaites"
+                    android:layout_marginTop="0dp"
+                    android:lineSpacingExtra="5dp" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:src="@drawable/ic_equipes"
+                app:tint="@color/vert_principal"
+                android:contentDescription="@null" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/bouton_modifier_equipe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmSecondaire"
+                    android:text="@string/modifier"
+                    android:layout_marginTop="14dp" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/bouton_supprimer_equipe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SmDanger"
+                    android:text="@string/supprimer"
+                    android:layout_marginTop="14dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmSection"
+            android:text="@string/composition"
+            android:layout_marginTop="22dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/bouton_choisir_titulaires"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmSecondaire"
+            android:layout_marginTop="12dp"
+            android:enabled="false"
+            android:text="@string/banc_choisir" />
+
+        <TextView
+            android:id="@+id/texte_blocages"
+            style="@style/SmTexte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/erreur"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/terrain_equipe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/terrain"
+            android:padding="10dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:id="@+id/zone_attaquants"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:minHeight="78dp"
+                android:gravity="center" />
+
+            <LinearLayout
+                android:id="@+id/zone_milieux"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:minHeight="78dp"
+                android:gravity="center" />
+
+            <LinearLayout
+                android:id="@+id/zone_defenseurs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:minHeight="78dp"
+                android:gravity="center" />
+
+            <LinearLayout
+                android:id="@+id/zone_gardiens"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:minHeight="78dp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/texte_hors_terrain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmTexte"
+            android:text="@string/autres"
+            android:layout_marginTop="14dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/zone_hors_terrain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/texte_titre_banc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmSection"
+            android:layout_marginTop="16dp"
+            android:text="@string/banc_titre"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/zone_remplacants"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/bouton_voir_effectif"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SmAction"
+            android:text="@string/sm_effectif"
+            android:layout_marginTop="14dp" />
+    </LinearLayout>
+</ScrollView>
